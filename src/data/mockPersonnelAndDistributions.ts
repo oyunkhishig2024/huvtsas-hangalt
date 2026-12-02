@@ -1,4 +1,5 @@
 import { Personnel, DistributionRecord, AuditLog } from '../types';
+import { images } from '../constants/images';
 
 export const INITIAL_PERSONNEL: Personnel[] = [
   {
@@ -16,7 +17,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'b.baterdene@afm.gov.mn',
     enlistedDate: '2012-06-15',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_officer_male_1788134546529.jpg',
+    avatar: images.mongolianOfficerMale,
     measurements: {
       heightCm: 178,
       chestCm: 102,
@@ -41,7 +42,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'g.enkhjin@afm.gov.mn',
     enlistedDate: '2016-09-01',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_officer_female_1788134566024.jpg',
+    avatar: images.mongolianOfficerFemale,
     measurements: {
       heightCm: 168,
       chestCm: 92,
@@ -66,7 +67,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 't.togoldor@afm.gov.mn',
     enlistedDate: '2018-04-10',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_captain_male_1788134580791.jpg',
+    avatar: images.mongolianCaptainMale,
     measurements: {
       heightCm: 182,
       chestCm: 106,
@@ -91,7 +92,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'ch.amarsanaa@afm.gov.mn',
     enlistedDate: '2010-10-20',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+    avatar: images.mongolianSoldierMale,
     measurements: {
       heightCm: 175,
       chestCm: 100,
@@ -116,7 +117,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'l.togoldor@guard.afm.gov.mn',
     enlistedDate: '2019-07-01',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_captain_male_1788134580791.jpg',
+    avatar: images.mongolianCaptainMale,
     measurements: {
       heightCm: 185,
       chestCm: 104,
@@ -141,7 +142,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'd.munkherdene@afm.gov.mn',
     enlistedDate: '2008-03-12',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_officer_male_1788134546529.jpg',
+    avatar: images.mongolianOfficerMale,
     measurements: {
       heightCm: 176,
       chestCm: 104,
@@ -167,7 +168,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'p.odgerel@afm.gov.mn',
     enlistedDate: '2024-05-10',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+    avatar: images.mongolianSoldierMale,
     measurements: {
       heightCm: 174,
       chestCm: 96,
@@ -193,7 +194,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 't.tuvshinjargal@afm.gov.mn',
     enlistedDate: '2021-03-15',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+    avatar: images.mongolianSoldierMale,
     measurements: {
       heightCm: 176,
       chestCm: 98,
@@ -219,7 +220,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'a.sodnom@afm.gov.mn',
     enlistedDate: '2020-09-01',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+    avatar: images.mongolianSoldierMale,
     measurements: {
       heightCm: 165,
       chestCm: 88,
@@ -244,7 +245,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'b.munkhbat@afm.gov.mn',
     enlistedDate: '2015-08-20',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+    avatar: images.mongolianSoldierMale,
     measurements: {
       heightCm: 180,
       chestCm: 102,
@@ -269,7 +270,7 @@ export const INITIAL_PERSONNEL: Personnel[] = [
     email: 'b.batsaikhan@afm.gov.mn',
     enlistedDate: '2019-08-01',
     status: 'active',
-    avatar: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+    avatar: images.mongolianSoldierMale,
     measurements: {
       heightCm: 178,
       chestCm: 100,
@@ -844,10 +845,10 @@ function generateUnit310Roster(count: number) {
       enlistedDate: u310DateOffset(200 + i * 6),
       status: 'active',
       avatar: isFemale
-        ? '/src/assets/images/mongolian_officer_female_1788134566024.jpg'
+        ? images.mongolianOfficerFemale
         : rankSlot.rankCategory === 'Officer'
-          ? '/src/assets/images/mongolian_officer_male_1788134546529.jpg'
-          : '/src/assets/images/mongolian_soldier_male_1788134594489.jpg',
+          ? images.mongolianOfficerMale
+          : images.mongolianSoldierMale,
       measurements: {
         heightCm,
         chestCm: Math.round(heightCm * 0.54),
@@ -911,7 +912,7 @@ const khongor: Personnel = {
   email: 's.khongor@afm.gov.mn',
   enlistedDate: '2014-08-01',
   status: 'active',
-  avatar: '/src/assets/images/mongolian_captain_male_1788134580791.jpg',
+  avatar: images.mongolianCaptainMale,
   measurements: {
     heightCm: 179,
     chestCm: 104,

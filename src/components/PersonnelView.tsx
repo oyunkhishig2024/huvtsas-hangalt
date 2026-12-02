@@ -16,7 +16,8 @@ import {
   ClipboardList,
   UserCheck,
   AlertTriangle,
-  Clock
+  Clock,
+  Camera
 } from 'lucide-react';
 import { useUniformData } from '../context/UniformDataContext';
 import { Personnel, Rank, Department } from '../types';
@@ -228,6 +229,17 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
     setIsAddModalOpen(true);
   };
 
+  const handleAvatarUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setPersonForm(prev => ({ ...prev, avatar: reader.result as string }));
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  };
+
   const handleSavePerson = (e: React.FormEvent) => {
     e.preventDefault();
     const dept = departments.find(d => d.id === personForm.departmentId);
@@ -290,7 +302,7 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
                 email: '',
                 enlistedDate: new Date().toISOString().slice(0, 10),
                 status: 'active',
-                avatar: '/src/assets/images/mongolian_captain_male_1788134580791.jpg',
+                avatar: '',
                 measurements: {
                   heightCm: 178,
                   chestCm: 100,
@@ -939,30 +951,32 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
             </div>
 
             <form onSubmit={handleSavePerson} className="space-y-3 text-xs sm:text-sm">
-              {/* Photo Selector */}
+              {/* Photo Upload (optional) */}
               <div>
                 <label className="block text-xs font-semibold text-foam-500 mb-1.5">
-                  {language === 'mn' ? 'Монгол цэргийн дүрэмт хувцастай цээж зураг' : 'Military Uniform Portrait'}
+                  {language === 'mn' ? 'Цээж зураг (заавал биш)' : 'Portrait photo (optional)'}
                 </label>
                 <div className="flex items-center gap-3">
-                  {[
-                    { id: 'off-m', label: 'Офицер (Эр)', src: '/src/assets/images/mongolian_officer_male_1788134546529.jpg' },
-                    { id: 'off-f', label: 'Офицер (Эм)', src: '/src/assets/images/mongolian_officer_female_1788134566024.jpg' },
-                    { id: 'cpt-m', label: 'Ахмад (Камуфляж)', src: '/src/assets/images/mongolian_captain_male_1788134580791.jpg' },
-                    { id: 'sgt-m', label: 'Ахлагч / Байлдагч', src: '/src/assets/images/mongolian_soldier_male_1788134594489.jpg' }
-                  ].map((p) => (
+                  <div className="w-14 h-14 rounded-xl bg-teal-800 border border-teal-700 overflow-hidden flex items-center justify-center shrink-0">
+                    {personForm.avatar ? (
+                      <img src={personForm.avatar} alt="" className="w-full h-full object-cover" />
+                    ) : (
+                      <Camera className="w-5 h-5 text-foam-600" />
+                    )}
+                  </div>
+                  <label className="px-3 py-1.5 rounded-xl bg-teal-800 hover:bg-teal-700 text-foam-200 text-xs font-medium cursor-pointer transition">
+                    {language === 'mn' ? 'Зураг оруулах' : 'Upload photo'}
+                    <input type="file" accept="image/*" className="hidden" onChange={handleAvatarUpload} />
+                  </label>
+                  {personForm.avatar && (
                     <button
-                      key={p.id}
                       type="button"
-                      onClick={() => setPersonForm({ ...personForm, avatar: p.src })}
-                      className={`relative rounded-xl overflow-hidden border-2 transition p-0.5 ${
-                        personForm.avatar === p.src ? 'border-foam-300 scale-105 shadow-md shadow-foam-300/20' : 'border-teal-800 hover:border-teal-600 opacity-70 hover:opacity-100'
-                      }`}
-                      title={p.label}
+                      onClick={() => setPersonForm({ ...personForm, avatar: '' })}
+                      className="px-3 py-1.5 rounded-xl bg-teal-800 hover:bg-teal-700 text-rose-300 text-xs font-medium transition"
                     >
-                      <img src={p.src} alt={p.label} className="w-12 h-12 rounded-lg object-cover" referrerPolicy="no-referrer" />
+                      {language === 'mn' ? 'Устгах' : 'Remove'}
                     </button>
-                  ))}
+                  )}
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
