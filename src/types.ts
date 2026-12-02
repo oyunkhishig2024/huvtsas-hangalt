@@ -134,7 +134,7 @@ export interface Personnel {
   };
 }
 
-export type DistributionStatus = 'Issued' | 'Exchanged' | 'Expired' | 'Returned' | 'Renewed';
+export type DistributionStatus = 'Issued' | 'Expired' | 'Returned' | 'Renewed';
 
 export interface DistributionRecord {
   id: string;
@@ -154,8 +154,6 @@ export interface DistributionRecord {
   issueDate: string; // YYYY-MM-DD
   expiryDate: string; // YYYY-MM-DD (standard +1 year)
   status: DistributionStatus;
-  exchangeReferenceId?: string;
-  exchangeReason?: string;
   conditionAtIssue: 'Brand New' | 'Standard Issue' | 'Reserve';
   issuedByOfficer: string;
   notes?: string;
@@ -224,26 +222,6 @@ export interface SupplyRequest {
   rejectionReason?: string;
 }
 
-export interface ExchangeRecord {
-  id: string;
-  exchangeNo: string; // e.g. "EXC-2025-0038"
-  originalDistributionId: string;
-  newDistributionId: string;
-  personnelId: string;
-  personnelName: string;
-  personnelMilitaryId: string;
-  departmentName: string;
-  uniformId: string;
-  uniformModelCode: string;
-  uniformName: string;
-  oldSize: string;
-  newSize: string;
-  reason: 'Size Mismatch' | 'Damaged/Defective' | 'Seasonal Transition' | 'Rank Promotion' | 'Department Transfer';
-  notes?: string;
-  exchangeDate: string;
-  handledByOfficer: string;
-}
-
 export interface AuditLog {
   id: string;
   timestamp: string;
@@ -251,7 +229,7 @@ export interface AuditLog {
   role: UserRole;
   actionMn: string;
   actionEn: string;
-  category: 'INVENTORY' | 'DISTRIBUTION' | 'EXCHANGE' | 'PERSONNEL' | 'SYSTEM' | 'TRANSFER';
+  category: 'INVENTORY' | 'DISTRIBUTION' | 'PERSONNEL' | 'SYSTEM' | 'TRANSFER';
   details: string;
   departmentId?: string; // анги the action relates to, for scoped visibility
 }

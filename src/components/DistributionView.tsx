@@ -4,9 +4,8 @@ import {
   Search, 
   Plus, 
   Printer, 
-  RefreshCw, 
-  ArrowLeftRight, 
-  CheckCircle2, 
+  RefreshCw,
+  CheckCircle2,
   Clock, 
   AlertTriangle, 
   Filter, 
@@ -20,7 +19,6 @@ import { useUniformData } from '../context/UniformDataContext';
 import { DistributionRecord, UniformItem, Personnel, DistributionStatus } from '../types';
 
 interface DistributionViewProps {
-  onOpenExchangeModal: (distRecord: DistributionRecord) => void;
   onOpenPrintSlip: (distRecord: DistributionRecord) => void;
   preselectedUniform?: UniformItem | null;
   preselectedPersonnel?: Personnel | null;
@@ -29,7 +27,6 @@ interface DistributionViewProps {
 }
 
 export const DistributionView: React.FC<DistributionViewProps> = ({
-  onOpenExchangeModal,
   onOpenPrintSlip,
   preselectedUniform,
   preselectedPersonnel,
@@ -204,7 +201,6 @@ export const DistributionView: React.FC<DistributionViewProps> = ({
         >
           <option value="all">{language === 'mn' ? 'Бүх төлөв' : 'All Statuses'}</option>
           <option value="Issued">{language === 'mn' ? 'Олгогдсон (Хүчинтэй)' : 'Issued (Active)'}</option>
-          <option value="Exchanged">{language === 'mn' ? 'Размер солигдсон' : 'Exchanged'}</option>
           <option value="Expired">{language === 'mn' ? 'Хугацаа дууссан' : 'Expired'}</option>
           <option value="Returned">{language === 'mn' ? 'Буцаан татагдсан' : 'Returned'}</option>
         </select>
@@ -303,12 +299,10 @@ export const DistributionView: React.FC<DistributionViewProps> = ({
                     <td className="py-3.5 px-4 whitespace-nowrap">
                       <span className={`px-2.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase ${
                         record.status === 'Issued' ? 'bg-foam-300/20 text-foam-200 border border-foam-300/30' :
-                        record.status === 'Exchanged' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' :
                         record.status === 'Expired' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' :
                         'bg-teal-700 text-foam-200'
                       }`}>
                         {record.status === 'Issued' ? (language === 'mn' ? 'Олгосон' : 'Issued') :
-                         record.status === 'Exchanged' ? (language === 'mn' ? 'Сольсон' : 'Exchanged') :
                          record.status === 'Expired' ? (language === 'mn' ? 'Дууссан' : 'Expired') :
                          (language === 'mn' ? 'Буцаасан' : 'Returned')}
                       </span>
@@ -324,17 +318,6 @@ export const DistributionView: React.FC<DistributionViewProps> = ({
                         >
                           <Printer className="w-4 h-4" />
                         </button>
-
-                        {/* Exchange Size Button (if active) */}
-                        {currentRole !== 'Дарга' && record.status === 'Issued' && (
-                          <button
-                            onClick={() => onOpenExchangeModal(record)}
-                            className="p-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/30 text-purple-300 transition"
-                            title={language === 'mn' ? 'Размер солих' : 'Exchange Size'}
-                          >
-                            <ArrowLeftRight className="w-4 h-4" />
-                          </button>
-                        )}
 
                         {/* Renew Button */}
                         {currentRole !== 'Дарга' && (isExpiringSoon || isExpired) && (

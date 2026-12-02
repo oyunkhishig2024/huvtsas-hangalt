@@ -69,8 +69,6 @@ export const AuditLogView: React.FC = () => {
     switch (category) {
       case 'DISTRIBUTION':
         return <span className="px-2 py-0.5 rounded bg-foam-300/20 text-foam-200 border border-foam-300/30 font-mono text-[10px] font-bold">DISTRIBUTION</span>;
-      case 'EXCHANGE':
-        return <span className="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono text-[10px] font-bold">EXCHANGE</span>;
       case 'INVENTORY':
         return <span className="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30 font-mono text-[10px] font-bold">INVENTORY</span>;
       case 'PERSONNEL':
@@ -97,8 +95,8 @@ export const AuditLogView: React.FC = () => {
           </div>
           <p className="text-xs text-foam-500 mt-1">
             {language === 'mn' 
-              ? 'Зэвсэгт хүчний ангиудын хувцас олголт, размер солих, нөөцийн тохируулга, албан хаагчийн хөдөлгөөний баталгаажсан түүх.' 
-              : 'Immutable regulatory audit trail recording all issuances, exchanges, restocks, and profile modifications across Army units.'}
+              ? 'Зэвсэгт хүчний ангиудын хувцас олголт, нөөцийн тохируулга, албан хаагчийн хөдөлгөөний баталгаажсан түүх.'
+              : 'Immutable regulatory audit trail recording all issuances, restocks, and profile modifications across Army units.'}
           </p>
         </div>
 
@@ -138,7 +136,6 @@ export const AuditLogView: React.FC = () => {
         >
           <option value="all">{language === 'mn' ? 'Бүх ангилал' : 'All Categories'}</option>
           <option value="DISTRIBUTION">{language === 'mn' ? 'Олголт (DISTRIBUTION)' : 'Distribution'}</option>
-          <option value="EXCHANGE">{language === 'mn' ? 'Размер солилт (EXCHANGE)' : 'Exchange'}</option>
           <option value="INVENTORY">{language === 'mn' ? 'Агуулах нөөц (INVENTORY)' : 'Inventory'}</option>
           <option value="PERSONNEL">{language === 'mn' ? 'Цэргийн бүртгэл (PERSONNEL)' : 'Personnel'}</option>
           <option value="SYSTEM">{language === 'mn' ? 'Систем (SYSTEM)' : 'System'}</option>

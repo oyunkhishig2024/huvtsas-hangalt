@@ -11,7 +11,6 @@ import { CommandDistributionSummary } from './components/CommandDistributionSumm
 import { SupplyRequestsView } from './components/SupplyRequestsView';
 import { PersonnelView } from './components/PersonnelView';
 import { DistributionView } from './components/DistributionView';
-import { ExchangeView } from './components/ExchangeView';
 import { PrintableVoucherModal } from './components/PrintableVoucherModal';
 import { UniformItem, Personnel, DistributionRecord } from './types';
 
@@ -25,9 +24,6 @@ const MainAppContent: React.FC = () => {
   const [isIssueModalOpen, setIsIssueModalOpen] = useState(false);
   const [preselectedUniform, setPreselectedUniform] = useState<UniformItem | null>(null);
   const [preselectedPersonnel, setPreselectedPersonnel] = useState<Personnel | null>(null);
-
-  const [isExchangeModalOpen, setIsExchangeModalOpen] = useState(false);
-  const [selectedExchangeDistribution, setSelectedExchangeDistribution] = useState<DistributionRecord | null>(null);
 
   const [printableSlipRecord, setPrintableSlipRecord] = useState<DistributionRecord | null>(null);
 
@@ -44,12 +40,6 @@ const MainAppContent: React.FC = () => {
     setPreselectedUniform(null);
     setActiveTab('distributions');
     setIsIssueModalOpen(true);
-  };
-
-  const handleStartExchange = (distRecord: DistributionRecord) => {
-    setSelectedExchangeDistribution(distRecord);
-    setActiveTab('exchanges');
-    setIsExchangeModalOpen(true);
   };
 
   return (
@@ -117,7 +107,6 @@ const MainAppContent: React.FC = () => {
           session.level === 'unit'
             ? (
               <DistributionView
-                onOpenExchangeModal={handleStartExchange}
                 onOpenPrintSlip={(record) => setPrintableSlipRecord(record)}
                 preselectedUniform={preselectedUniform}
                 preselectedPersonnel={preselectedPersonnel}
@@ -136,16 +125,6 @@ const MainAppContent: React.FC = () => {
           />
         )}
 
-        {/* Exchange — reachable via the "Solih" action on a distribution record,
-            not a top-level tab. */}
-        {activeTab === 'exchanges' && (
-          <ExchangeView
-            initialDistributionRecord={selectedExchangeDistribution}
-            isExchangeModalOpen={isExchangeModalOpen}
-            setIsExchangeModalOpen={setIsExchangeModalOpen}
-            onOpenPrintSlip={(record) => setPrintableSlipRecord(record)}
-          />
-        )}
       </main>
 
       {/* Printable Voucher Modal */}

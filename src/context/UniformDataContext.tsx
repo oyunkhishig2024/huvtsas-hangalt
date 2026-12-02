@@ -9,9 +9,8 @@ import {
   Command,
   Rank, 
   Personnel, 
-  DistributionRecord, 
-  ExchangeRecord, 
-  AuditLog, 
+  DistributionRecord,
+  AuditLog,
   UserRole,
   OrgLevel,
   UserSession,
@@ -25,11 +24,10 @@ import {
 } from '../types';
 import { INITIAL_UNIFORM_CATALOG, DEPARTMENTS_DATA, COMMANDS_DATA, RANKS_DATA } from '../data/uniformCatalogData';
 import { seedHqHoldings, seedUnit310Holdings, seedInitialSupplyRequests } from '../data/supplyChainSeed';
-import { 
-  INITIAL_PERSONNEL, 
-  INITIAL_DISTRIBUTIONS, 
-  INITIAL_EXCHANGES, 
-  INITIAL_AUDIT_LOGS 
+import {
+  INITIAL_PERSONNEL,
+  INITIAL_DISTRIBUTIONS,
+  INITIAL_AUDIT_LOGS
 } from '../data/mockPersonnelAndDistributions';
 
 interface IssueUniformPayload {
@@ -45,14 +43,6 @@ interface IssueUniformPayload {
   receivedPhysically?: boolean; // false = soldier was paid the cash equivalent instead of receiving the physical item
 }
 
-interface ExchangeUniformPayload {
-  originalDistributionId: string;
-  newSize: string;
-  reason: 'Size Mismatch' | 'Damaged/Defective' | 'Seasonal Transition' | 'Rank Promotion' | 'Department Transfer';
-  notes?: string;
-  returnToStock?: boolean;
-}
-
 interface UniformContextType {
   uniforms: UniformItem[];
   departments: Department[]; // scoped to the current session's visibility
@@ -62,7 +52,6 @@ interface UniformContextType {
   ranks: Rank[];
   personnel: Personnel[]; // scoped
   distributions: DistributionRecord[]; // scoped
-  exchanges: ExchangeRecord[]; // scoped
   auditLogs: AuditLog[]; // scoped
   currentRole: UserRole;
   session: UserSession;
@@ -72,7 +61,6 @@ interface UniformContextType {
   
   // Actions
   issueUniform: (payload: IssueUniformPayload) => { success: boolean; message: string; record?: DistributionRecord };
-  exchangeUniform: (payload: ExchangeUniformPayload) => { success: boolean; message: string; newRecord?: DistributionRecord };
   renewDistribution: (distId: string) => { success: boolean; message: string };
   returnUniform: (distId: string, returnToStock: boolean) => { success: boolean; message: string };
   
@@ -136,7 +124,6 @@ const LOCAL_STORAGE_KEYS = {
   DEPARTMENTS: 'udms_departments_v6',
   PERSONNEL: 'udms_personnel_v5',
   DISTRIBUTIONS: 'udms_distributions_v5',
-  EXCHANGES: 'udms_exchanges_v5',
   AUDIT_LOGS: 'udms_audit_logs_v3',
   SESSION: 'udms_session_v5',
   LANG: 'udms_language_v3',
@@ -208,11 +195,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
     return saved ? JSON.parse(saved) : INITIAL_DISTRIBUTIONS;
   });
 
-  const [exchanges, setExchanges] = useState<ExchangeRecord[]>(() => {
-    const saved = localStorage.getItem(LOCAL_STORAGE_KEYS.EXCHANGES);
-    return saved ? JSON.parse(saved) : INITIAL_EXCHANGES;
-  });
-
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>(() => {
     const saved = localStorage.getItem(LOCAL_STORAGE_KEYS.AUDIT_LOGS);
     return saved ? JSON.parse(saved) : INITIAL_AUDIT_LOGS;
@@ -263,10 +245,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
   }, [distributions]);
 
   useEffect(() => {
-    localStorage.setItem(LOCAL_STORAGE_KEYS.EXCHANGES, JSON.stringify(exchanges));
-  }, [exchanges]);
-
-  useEffect(() => {
     localStorage.setItem(LOCAL_STORAGE_KEYS.AUDIT_LOGS, JSON.stringify(auditLogs));
   }, [auditLogs]);
 
@@ -314,11 +292,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const scopedDistributions = useMemo(
     () => distributions.filter(d => scopedPersonnelIds.has(d.personnelId)),
     [distributions, scopedPersonnelIds]
-  );
-
-  const scopedExchanges = useMemo(
-    () => exchanges.filter(e => scopedPersonnelIds.has(e.personnelId)),
-    [exchanges, scopedPersonnelIds]
   );
 
   const scopedAuditLogs = useMemo(() => {
@@ -443,137 +416,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
       success: true, 
       message: `Амжилттай олгогдлоо. Баримтын дугаар: ${newDistNo}`,
       record: newRecord 
-    };
-  };
-
-  // 2. Exchange Uniform (Size Swap / Damage)
-  const exchangeUniform = (payload: ExchangeUniformPayload) => {
-    const originalDist = distributions.find(d => d.id === payload.originalDistributionId);
-    if (!originalDist) {
-      return { success: false, message: 'Анхны олголтын бүртгэл олдсонгүй.' };
-    }
-
-    if (originalDist.status === 'Exchanged') {
-      return { success: false, message: 'Энэ олголт аль хэдийн солигдсон байна.' };
-    }
-
-    const uniform = uniforms.find(u => u.id === originalDist.uniformId);
-    if (!uniform) {
-      return { success: false, message: 'Дүрэмт хувцас олдсонгүй.' };
-    }
-
-    const newSizeStock = uniform.sizeStock[payload.newSize] || 0;
-    if (newSizeStock < 1) {
-      return { 
-        success: false, 
-        message: `Шинэ сонгосон размер (${payload.newSize}) агуулахад үлдэгдэлгүй байна.` 
-      };
-    }
-
-    const now = new Date();
-    const todayStr = now.toISOString().slice(0, 10);
-    const newExpiry = new Date();
-    newExpiry.setFullYear(newExpiry.getFullYear() + 1);
-    const newExpiryStr = newExpiry.toISOString().slice(0, 10);
-
-    const newDistId = `dist-${Date.now()}`;
-    const newDistNo = `${originalDist.distributionNo}-EX`;
-    const excNo = `EXC-${now.getFullYear()}-${String(exchanges.length + 101).padStart(4, '0')}`;
-
-    // New Issuance record with reset +1 year expiry
-    const newIssuance: DistributionRecord = {
-      id: newDistId,
-      distributionNo: newDistNo,
-      personnelId: originalDist.personnelId,
-      personnelName: originalDist.personnelName,
-      personnelMilitaryId: originalDist.personnelMilitaryId,
-      personnelRank: originalDist.personnelRank,
-      departmentName: originalDist.departmentName,
-      uniformId: originalDist.uniformId,
-      uniformModelCode: originalDist.uniformModelCode,
-      uniformNameMn: originalDist.uniformNameMn,
-      uniformNameEn: originalDist.uniformNameEn,
-      category: originalDist.category,
-      size: payload.newSize,
-      quantity: originalDist.quantity,
-      issueDate: todayStr,
-      expiryDate: newExpiryStr, // Reset expiry to +1 year
-      status: 'Issued',
-      exchangeReferenceId: originalDist.id,
-      conditionAtIssue: 'Brand New',
-      issuedByOfficer: session.displayName,
-      notes: `Солилцооны баримт: ${excNo}. Хуучин размер: ${originalDist.size} -> Шинэ: ${payload.newSize}. Шалтгаан: ${payload.reason}.`
-    };
-
-    // Exchange Log
-    const exchangeRecord: ExchangeRecord = {
-      id: `exc-${Date.now()}`,
-      exchangeNo: excNo,
-      originalDistributionId: originalDist.id,
-      newDistributionId: newDistId,
-      personnelId: originalDist.personnelId,
-      personnelName: originalDist.personnelName,
-      personnelMilitaryId: originalDist.personnelMilitaryId,
-      departmentName: originalDist.departmentName,
-      uniformId: originalDist.uniformId,
-      uniformModelCode: originalDist.uniformModelCode,
-      uniformName: originalDist.uniformNameMn,
-      oldSize: originalDist.size,
-      newSize: payload.newSize,
-      reason: payload.reason,
-      notes: payload.notes,
-      exchangeDate: todayStr,
-      handledByOfficer: session.displayName
-    };
-
-    // Mark original as Exchanged
-    setDistributions(prev => prev.map(d => {
-      if (d.id === originalDist.id) {
-        return {
-          ...d,
-          status: 'Exchanged',
-          exchangeReferenceId: newDistId,
-          exchangeReason: payload.reason
-        };
-      }
-      return d;
-    }).concat(newIssuance));
-
-    setExchanges(prev => [exchangeRecord, ...prev]);
-
-    // Stock adjustment: return old size (if returnToStock !== false), deduct new size
-    setUniforms(prev => prev.map(item => {
-      if (item.id === uniform.id) {
-        const shouldReturnOld = payload.returnToStock !== false;
-        const updatedSizeStock = { ...item.sizeStock };
-        
-        if (shouldReturnOld) {
-          updatedSizeStock[originalDist.size] = (updatedSizeStock[originalDist.size] || 0) + originalDist.quantity;
-        }
-        updatedSizeStock[payload.newSize] = Math.max(0, (updatedSizeStock[payload.newSize] || 0) - originalDist.quantity);
-        
-        const updatedTotal = Object.values(updatedSizeStock).reduce((a, b) => Number(a) + Number(b), 0);
-        return {
-          ...item,
-          sizeStock: updatedSizeStock,
-          totalStock: updatedTotal
-        };
-      }
-      return item;
-    }));
-
-    addAuditLog(
-      'Размер солих солилцоо бүртгэгдсэн',
-      'Uniform Size Exchanged',
-      'EXCHANGE',
-      `${originalDist.personnelRank} ${originalDist.personnelName}-ийн "${uniform.nameMn}" олголтыг [${originalDist.size} -> ${payload.newSize}] болгон сольж хугацааг +1 жилээр шинэчлэн тооцов. Баримт: ${excNo}`,
-      personnel.find(p => p.id === originalDist.personnelId)?.departmentId
-    );
-
-    return { 
-      success: true, 
-      message: `Солилцоо амжилттай хийгдэж, хүчинтэй хугацааг +1 жилээр сунгаж шинэчлэн олголоо. Баримт: ${excNo}`,
-      newRecord: newIssuance
     };
   };
 
@@ -1165,7 +1007,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
     localStorage.removeItem(LOCAL_STORAGE_KEYS.DEPARTMENTS);
     localStorage.removeItem(LOCAL_STORAGE_KEYS.PERSONNEL);
     localStorage.removeItem(LOCAL_STORAGE_KEYS.DISTRIBUTIONS);
-    localStorage.removeItem(LOCAL_STORAGE_KEYS.EXCHANGES);
     localStorage.removeItem(LOCAL_STORAGE_KEYS.AUDIT_LOGS);
     localStorage.removeItem(LOCAL_STORAGE_KEYS.SESSION);
     localStorage.removeItem(LOCAL_STORAGE_KEYS.STOCK_HOLDINGS);
@@ -1175,7 +1016,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setAllDepartments(DEPARTMENTS_DATA);
     setPersonnel(INITIAL_PERSONNEL);
     setDistributions(INITIAL_DISTRIBUTIONS);
-    setExchanges(INITIAL_EXCHANGES);
     setAuditLogs(INITIAL_AUDIT_LOGS);
     setSession(DEFAULT_SESSION);
     setStockHoldings([...seedHqHoldings(), ...seedUnit310Holdings()]);
@@ -1212,7 +1052,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
         ranks: RANKS_DATA,
         personnel: scopedPersonnel,
         distributions: scopedDistributions,
-        exchanges: scopedExchanges,
         auditLogs: scopedAuditLogs,
         currentRole,
         session,
@@ -1220,7 +1059,6 @@ export const UniformProvider: React.FC<{ children: React.ReactNode }> = ({ child
         language,
         setLanguage,
         issueUniform,
-        exchangeUniform,
         renewDistribution,
         returnUniform,
         updateUniformStock,

@@ -1,4 +1,4 @@
-import { Personnel, DistributionRecord, ExchangeRecord, AuditLog } from '../types';
+import { Personnel, DistributionRecord, AuditLog } from '../types';
 
 export const INITIAL_PERSONNEL: Personnel[] = [
   {
@@ -358,35 +358,10 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
     scannedSlipAttached: true,
     scannedSlipName: 'AFM084_dist_0104.pdf'
   },
-  // 4. Exchanged Record (Size swap from 48-3 to 50-3)
-  {
-    id: 'dist-104',
-    distributionNo: 'DST-2026-0089',
-    personnelId: 'pers-4',
-    personnelName: 'Чинбатын Амарсанаа',
-    personnelMilitaryId: 'ЗХ-310088',
-    personnelRank: 'Тэргүүн ахлагч',
-    departmentName: 'Зэвсэгт хүчний 338 дугаар анги',
-    uniformId: 'uni-2-34',
-    uniformModelCode: '2-34, 2-35',
-    uniformNameMn: 'Хээрийн дижитал камуфляж китель, өмд (эрэгтэй)',
-    uniformNameEn: 'Field Digital Camouflage BDU Tunic & Pants',
-    category: 'Outerwear',
-    size: '48-3',
-    quantity: 1,
-    issueDate: '2026-03-01',
-    expiryDate: '2026-03-15',
-    status: 'Exchanged',
-    exchangeReferenceId: 'dist-105',
-    exchangeReason: 'Size Mismatch (Chest tight)',
-    conditionAtIssue: 'Brand New',
-    issuedByOfficer: 'Ахмад Н.Оргил',
-    notes: 'Хэмжээ таараагүй тул 50-3 болгон сольсон.'
-  },
-  // 5. New Issuance generated from exchange (Reset Expiry +1 year)
+  // 4. Standard reissue record.
   {
     id: 'dist-105',
-    distributionNo: 'DST-2026-0090-EX',
+    distributionNo: 'DST-2026-0090',
     personnelId: 'pers-4',
     personnelName: 'Чинбатын Амарсанаа',
     personnelMilitaryId: 'ЗХ-310088',
@@ -402,12 +377,11 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
     issueDate: '2026-03-15',
     expiryDate: '2027-03-15',
     status: 'Issued',
-    exchangeReferenceId: 'dist-104',
     conditionAtIssue: 'Brand New',
     issuedByOfficer: 'Ахмад Н.Оргил',
-    notes: 'DST-2026-0089 дугаараас 48-3 -> 50-3 хэмжээгээр сольж шинэчлэн олгосон.',
+    notes: 'Стандарт ээлжит олголт.',
     scannedSlipAttached: true,
-    scannedSlipName: 'exchange_voucher_0090.pdf'
+    scannedSlipName: 'AFM338_dist_0090.pdf'
   },
   // 6. Expired record (Issued last year, expired 2 months ago)
   {
@@ -477,33 +451,10 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
     conditionAtIssue: 'Brand New',
     issuedByOfficer: 'Дэд хурандаа С.Батзориг'
   },
-  // Unit 084: Tactical Boots with heavy field wear
-  {
-    id: 'dist-109',
-    distributionNo: 'DST-2025-0044',
-    personnelId: 'pers-3',
-    personnelName: 'Төмөрбаатарын Төгөлдөр',
-    personnelMilitaryId: 'ЗХ-084201',
-    personnelRank: 'Ахмад',
-    departmentName: 'Зэвсэгт хүчний 084 дугаар анги',
-    uniformId: 'uni-2-51',
-    uniformModelCode: '2-51',
-    uniformNameMn: 'Хээрийн тактикийн хагас түрийтэй гутал',
-    uniformNameEn: 'Tactical Combat Boots',
-    category: 'Footwear',
-    size: '43',
-    quantity: 1,
-    issueDate: '2025-08-15',
-    expiryDate: '2026-08-15',
-    status: 'Exchanged',
-    exchangeReferenceId: 'dist-110',
-    exchangeReason: 'Damaged/Defective (Tactical field exercise wear)',
-    conditionAtIssue: 'Brand New',
-    issuedByOfficer: 'Хошууч Э.Төмөр-Очир'
-  },
+  // Unit 084: Tactical Boots reissue
   {
     id: 'dist-110',
-    distributionNo: 'DST-2026-0045-EX',
+    distributionNo: 'DST-2026-0045',
     personnelId: 'pers-3',
     personnelName: 'Төмөрбаатарын Төгөлдөр',
     personnelMilitaryId: 'ЗХ-084201',
@@ -519,7 +470,6 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
     issueDate: '2026-08-16',
     expiryDate: '2027-08-16',
     status: 'Issued',
-    exchangeReferenceId: 'dist-109',
     conditionAtIssue: 'Brand New',
     issuedByOfficer: 'Хошууч Э.Төмөр-Очир'
   },
@@ -614,30 +564,6 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
     receivedPhysically: true
   },
   {
-    id: 'dist-203',
-    distributionNo: 'DST-2022-0104',
-    personnelId: 'pers-11',
-    personnelName: 'Ганбаатарын Батсайхан',
-    personnelMilitaryId: 'ЗХ-330118',
-    personnelRank: 'Ахлах ахлагч',
-    departmentName: 'Зэвсэгт хүчний 330 дугаар анги',
-    uniformId: 'uni-2-14',
-    uniformModelCode: '2-14, 2-15',
-    uniformNameMn: 'Офицер, ахлагчийн албаны китель, өмд (эрэгтэй)',
-    uniformNameEn: 'Officer/Sergeant Service Dress Uniform (Male)',
-    category: 'Outerwear',
-    size: '50-3',
-    quantity: 1,
-    issueDate: '2022-04-01',
-    expiryDate: '2023-04-01',
-    status: 'Exchanged',
-    exchangeReferenceId: 'exc-201',
-    exchangeReason: 'Size Mismatch',
-    conditionAtIssue: 'Brand New',
-    issuedByOfficer: 'Ахмад Д.Ганзориг',
-    receivedPhysically: true
-  },
-  {
     id: 'dist-204',
     distributionNo: 'DST-2022-0298',
     personnelId: 'pers-11',
@@ -657,7 +583,7 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
     status: 'Expired',
     conditionAtIssue: 'Standard Issue',
     issuedByOfficer: 'Ахмад Д.Ганзориг',
-    notes: 'Размер солилцооны дараах шинэ олголт (EXC-2022-0037-ийн үр дүн)',
+    notes: 'Шинэчлэн олгосон бүртгэл.',
     receivedPhysically: true
   },
   {
@@ -751,104 +677,6 @@ export const INITIAL_DISTRIBUTIONS: DistributionRecord[] = [
   }
 ];
 
-export const INITIAL_EXCHANGES: ExchangeRecord[] = [
-  {
-    id: 'exc-1',
-    exchangeNo: 'EXC-2026-0012',
-    originalDistributionId: 'dist-104',
-    newDistributionId: 'dist-105',
-    personnelId: 'pers-4',
-    personnelName: 'Чинбатын Амарсанаа',
-    personnelMilitaryId: 'ЗХ-310088',
-    departmentName: 'Зэвсэгт хүчний 338 дугаар анги',
-    uniformId: 'uni-2-34',
-    uniformModelCode: '2-34, 2-35',
-    uniformName: 'Хээрийн дижитал камуфляж китель, өмд (эрэгтэй)',
-    oldSize: '48-3',
-    newSize: '50-3',
-    reason: 'Size Mismatch',
-    notes: 'Цээж болон мөрний өргөн бариу байсан тул нэг размерийн томоор сольж олгов.',
-    exchangeDate: '2026-03-15',
-    handledByOfficer: 'Ахмад Н.Оргил (Хангамжийн офицер)'
-  },
-  {
-    id: 'exc-2',
-    exchangeNo: 'EXC-2026-0034',
-    originalDistributionId: 'dist-109',
-    newDistributionId: 'dist-110',
-    personnelId: 'pers-3',
-    personnelName: 'Төмөрбаатарын Төгөлдөр',
-    personnelMilitaryId: 'ЗХ-084201',
-    departmentName: 'Зэвсэгт хүчний 084 дугаар анги',
-    uniformId: 'uni-2-51',
-    uniformModelCode: '2-51',
-    uniformName: 'Хээрийн тактикийн хагас түрийтэй гутал',
-    oldSize: '43',
-    newSize: '43',
-    reason: 'Damaged/Defective',
-    notes: 'Хээрийн тактикийн тусгай дадлага сургуулилалтын үеэр уллагдсан тул шинэ хосоор сольж олгов.',
-    exchangeDate: '2026-08-16',
-    handledByOfficer: 'Хошууч Э.Төмөр-Очир'
-  },
-  {
-    id: 'exc-3',
-    exchangeNo: 'EXC-2026-0041',
-    originalDistributionId: 'dist-101',
-    newDistributionId: 'dist-101-renew',
-    personnelId: 'pers-1',
-    personnelName: 'Баярсайханы Бат-Эрдэнэ',
-    personnelMilitaryId: 'ЗХ-089124',
-    departmentName: 'Зэвсэгт хүчний 084 дугаар анги',
-    uniformId: 'uni-2-14',
-    uniformModelCode: '2-14, 2-15',
-    uniformName: 'Офицер, ахлагчийн албаны китель, өмд (эрэгтэй)',
-    oldSize: '48-4',
-    newSize: '50-4',
-    reason: 'Size Mismatch',
-    notes: 'Төрийн хүндэт харуулын ёслолын хувцасны хэмжээ тохируулга.',
-    exchangeDate: '2026-05-20',
-    handledByOfficer: 'Дэд хурандаа С.Батзориг'
-  },
-  {
-    id: 'exc-4',
-    exchangeNo: 'EXC-2026-0055',
-    originalDistributionId: 'dist-111',
-    newDistributionId: 'dist-111-ex',
-    personnelId: 'pers-7',
-    personnelName: 'Пүрэвийн Одгэрэл',
-    personnelMilitaryId: 'ЗХ-150554',
-    departmentName: 'Зэвсэгт хүчний 150 дугаар анги',
-    uniformId: 'uni-2-34',
-    uniformModelCode: '2-34, 2-35',
-    uniformName: 'Хээрийн дижитал камуфляж китель, өмд (эрэгтэй)',
-    oldSize: '46-3',
-    newSize: '48-3',
-    reason: 'Seasonal Transition',
-    notes: 'Энхийг сахиулах ажиллагааны өмнөх улирлын шилжилт, хувцасны тохируулга.',
-    exchangeDate: '2026-06-04',
-    handledByOfficer: 'Ахмад Н.Оргил'
-  },
-  {
-    id: 'exc-201',
-    exchangeNo: 'EXC-2022-0037',
-    originalDistributionId: 'dist-203',
-    newDistributionId: 'dist-204',
-    personnelId: 'pers-11',
-    personnelName: 'Ганбаатарын Батсайхан',
-    personnelMilitaryId: 'ЗХ-330118',
-    departmentName: 'Зэвсэгт хүчний 330 дугаар анги',
-    uniformId: 'uni-2-14',
-    uniformModelCode: '2-14, 2-15',
-    uniformName: 'Офицер, ахлагчийн албаны китель, өмд (эрэгтэй)',
-    oldSize: '50-3',
-    newSize: '52-4',
-    reason: 'Size Mismatch',
-    notes: 'Жин нэмэгдсэнээс болж том размерээр сольсон.',
-    exchangeDate: '2022-06-01',
-    handledByOfficer: 'Ахмад Д.Ганзориг'
-  }
-];
-
 export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   {
     id: 'log-1',
@@ -862,16 +690,6 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
   },
   {
     id: 'log-2',
-    timestamp: '2026-08-29 11:05:40',
-    actor: 'Ахмад Н.Оргил',
-    role: 'Хувцас хангалтын офицер',
-    actionMn: 'Размер солих солилцоо бүртгэгдсэн',
-    actionEn: 'Size Exchange Logged',
-    category: 'EXCHANGE',
-    details: 'Тэргүүн ахлагч Ч.Амарсанаа (ЗХ-310088, 310-р анги) 48-3 хэмжээг 50-3 болгон сольж, нөөцийг шинэчилсэн.'
-  },
-  {
-    id: 'log-3',
     timestamp: '2026-08-28 16:45:00',
     actor: 'Администратор С.Ганбаатар',
     role: 'System Admin',
@@ -881,7 +699,7 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
     details: 'Загвар 2-51 (Хээрийн тактикийн гутал) 42 размерийн нөөцийг +30 ширхэгээр татан авсан.'
   },
   {
-    id: 'log-4',
+    id: 'log-3',
     timestamp: '2026-08-27 09:30:10',
     actor: 'Хурандаа М.Батбилэг',
     role: 'Дарга',
@@ -895,7 +713,7 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
 /* ------------------------------------------------------------------ */
 /* 310-р анги (dept-310) — a full generated roster so this unit reads  */
 /* as a genuinely populated Анги (~200 personnel, warehouse activity,  */
-/* exchanges, cash-equivalent issuances) instead of an empty shell.    */
+/* cash-equivalent issuances) instead of an empty shell.               */
 /* ------------------------------------------------------------------ */
 
 const DEPT_310_ID = 'dept-310';
@@ -989,7 +807,6 @@ function u310ExpiryOf(issueDate: string): string {
 function generateUnit310Roster(count: number) {
   const personnel: Personnel[] = [];
   const distributions: DistributionRecord[] = [];
-  const exchanges: ExchangeRecord[] = [];
 
   for (let i = 0; i < count; i++) {
     const isFemale = i % 3 === 1;
@@ -1046,111 +863,35 @@ function generateUnit310Roster(count: number) {
     const cashPaid = i % 4 === 0;
     const distId = `dist-310-${i + 1}`;
     const distNo = `DST-2026-3${String(1000 + i).slice(1)}`;
-    const wasExchanged = i % 5 === 0;
 
-    if (wasExchanged) {
-      const oldSize = item.sizes[(i + 1) % item.sizes.length];
-      const newDistId = `${distId}-ex`;
-      const exchangeDate = u310DateOffset(5 + (i % 90));
-
-      distributions.push(
-        {
-          id: distId,
-          distributionNo: distNo,
-          personnelId: personId,
-          personnelName: person.nameMn,
-          personnelMilitaryId: militaryId,
-          personnelRank: rankSlot.rankName,
-          departmentName: DEPT_310_NAME,
-          uniformId: item.uniformId,
-          uniformModelCode: item.modelCode,
-          uniformNameMn: item.nameMn,
-          uniformNameEn: item.nameEn,
-          category: item.category,
-          size: oldSize,
-          quantity: 1,
-          issueDate,
-          expiryDate: u310ExpiryOf(issueDate),
-          status: 'Exchanged',
-          exchangeReferenceId: newDistId,
-          exchangeReason: 'Size Mismatch',
-          conditionAtIssue: 'Brand New',
-          issuedByOfficer: U310_SUPPLY_OFFICER,
-          notes: 'Хэмжээ таарахгүй байсныг илрүүлж, дараагийн хэмжээгээр сольж олгов.'
-        },
-        {
-          id: newDistId,
-          distributionNo: `${distNo}-EX`,
-          personnelId: personId,
-          personnelName: person.nameMn,
-          personnelMilitaryId: militaryId,
-          personnelRank: rankSlot.rankName,
-          departmentName: DEPT_310_NAME,
-          uniformId: item.uniformId,
-          uniformModelCode: item.modelCode,
-          uniformNameMn: item.nameMn,
-          uniformNameEn: item.nameEn,
-          category: item.category,
-          size,
-          quantity: 1,
-          issueDate: exchangeDate,
-          expiryDate: u310ExpiryOf(exchangeDate),
-          status: 'Issued',
-          conditionAtIssue: 'Standard Issue',
-          issuedByOfficer: U310_SUPPLY_OFFICER,
-          notes: 'Размер сольсны дараах шинэ олголт.',
-          receivedPhysically: !cashPaid
-        }
-      );
-      exchanges.push({
-        id: `exc-310-${i + 1}`,
-        exchangeNo: `EXC-2026-3${String(1000 + i).slice(1)}`,
-        originalDistributionId: distId,
-        newDistributionId: newDistId,
-        personnelId: personId,
-        personnelName: person.nameMn,
-        personnelMilitaryId: militaryId,
-        departmentName: DEPT_310_NAME,
-        uniformId: item.uniformId,
-        uniformModelCode: item.modelCode,
-        uniformName: item.nameMn,
-        oldSize,
-        newSize: size,
-        reason: 'Size Mismatch',
-        notes: 'Ангийн агуулахаас тохирох хэмжээгээр сольж олгов.',
-        exchangeDate,
-        handledByOfficer: U310_SUPPLY_OFFICER
-      });
-    } else {
-      distributions.push({
-        id: distId,
-        distributionNo: distNo,
-        personnelId: personId,
-        personnelName: person.nameMn,
-        personnelMilitaryId: militaryId,
-        personnelRank: rankSlot.rankName,
-        departmentName: DEPT_310_NAME,
-        uniformId: item.uniformId,
-        uniformModelCode: item.modelCode,
-        uniformNameMn: item.nameMn,
-        uniformNameEn: item.nameEn,
-        category: item.category,
-        size,
-        quantity: 1,
-        issueDate,
-        expiryDate: u310ExpiryOf(issueDate),
-        status: 'Issued',
-        conditionAtIssue: i % 7 === 0 ? 'Reserve' : 'Brand New',
-        issuedByOfficer: U310_SUPPLY_OFFICER,
-        notes: cashPaid
-          ? 'Агуулахад тухайн үед тохирох хэмжээ дутсан тул мөнгөн урамшуулал олгов.'
-          : 'Стандарт ээлжит олголт.',
-        receivedPhysically: !cashPaid
-      });
-    }
+    distributions.push({
+      id: distId,
+      distributionNo: distNo,
+      personnelId: personId,
+      personnelName: person.nameMn,
+      personnelMilitaryId: militaryId,
+      personnelRank: rankSlot.rankName,
+      departmentName: DEPT_310_NAME,
+      uniformId: item.uniformId,
+      uniformModelCode: item.modelCode,
+      uniformNameMn: item.nameMn,
+      uniformNameEn: item.nameEn,
+      category: item.category,
+      size,
+      quantity: 1,
+      issueDate,
+      expiryDate: u310ExpiryOf(issueDate),
+      status: 'Issued',
+      conditionAtIssue: i % 7 === 0 ? 'Reserve' : 'Brand New',
+      issuedByOfficer: U310_SUPPLY_OFFICER,
+      notes: cashPaid
+        ? 'Агуулахад тухайн үед тохирох хэмжээ дутсан тул мөнгөн урамшуулал олгов.'
+        : 'Стандарт ээлжит олголт.',
+      receivedPhysically: !cashPaid
+    });
   }
 
-  return { personnel, distributions, exchanges };
+  return { personnel, distributions };
 }
 
 // Хошууч С.Хонгор (310-р ангийн хангамжийн офицер) — today's 3-item issuance:
@@ -1259,7 +1000,6 @@ const unit310Roster = generateUnit310Roster(199);
 
 INITIAL_PERSONNEL.push(khongor, ...unit310Roster.personnel);
 INITIAL_DISTRIBUTIONS.push(...khongorDistributions, ...unit310Roster.distributions);
-INITIAL_EXCHANGES.push(...unit310Roster.exchanges);
 INITIAL_AUDIT_LOGS.push(
   {
     id: 'log-310-1',

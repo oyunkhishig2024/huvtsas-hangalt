@@ -10,7 +10,7 @@ for a demo.
 ## Project Overview
 
 UDMS tracks the full lifecycle of a Mongolian Armed Forces uniform — sizing,
-ordering, warehousing, distribution to personnel, and exchanges — across a
+ordering, warehousing, and distribution to personnel — across a
 three-tier command structure: **ЗХЖШ** (General Staff, the central
 warehouse) → **Командлал** (6 Commands) → **Анги** (43 Units), each with its
 own login and its own warehouse.
@@ -94,7 +94,7 @@ src/
   main.tsx             - entry point
   index.css            - Tailwind v4 @theme tokens, keyframe animations
   types.ts             - all domain types (Personnel, DistributionRecord,
-                          SupplyTransfer, SupplyRequest, ExchangeRecord,
+                          SupplyTransfer, SupplyRequest,
                           AuditLog, UniformItem, Department, Command, Rank)
   context/
     UniformDataContext.tsx  - the single source of truth: all domain state,
@@ -108,7 +108,6 @@ src/
                                       RANKS_DATA, INITIAL_UNIFORM_CATALOG
     mockPersonnelAndDistributions.ts - INITIAL_PERSONNEL,
                                         INITIAL_DISTRIBUTIONS,
-                                        INITIAL_EXCHANGES,
                                         INITIAL_AUDIT_LOGS, plus the
                                         310-р анги roster generator
     supplyChainSeed.ts             - seedHqHoldings(),

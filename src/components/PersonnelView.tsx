@@ -12,8 +12,7 @@ import {
   Ruler, 
   X, 
   CheckCircle2, 
-  AlertCircle, 
-  ArrowLeftRight, 
+  AlertCircle,
   ClipboardList,
   UserCheck,
   AlertTriangle,
@@ -53,9 +52,8 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
     personnel, 
     departments, 
     ranks, 
-    distributions, 
-    exchanges, 
-    currentRole, 
+    distributions,
+    currentRole,
     language,
     addPersonnel,
     updatePersonnel,
@@ -269,7 +267,7 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
           <p className="text-xs text-foam-500 mt-1">
             {language === 'mn' 
               ? 'Албан хаагчдын биеийн хэмжээ, олгогдсон дүрэмт хувцасны жагсаалт, хүчинтэй хугацааны хяналт.' 
-              : 'Detailed soldier profiles with standard uniform sizes, active issuances, and exchange histories.'}
+              : 'Detailed soldier profiles with standard uniform sizes and active issuances.'}
           </p>
         </div>
 
@@ -521,7 +519,6 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredPersonnel.map((person) => {
           const personDists = distributions.filter(d => d.personnelId === person.id && d.status === 'Issued');
-          const personExchanges = exchanges.filter(e => e.personnelId === person.id);
           const expiringAlert = expiringPersonnelMap.get(person.id);
 
           return (
@@ -646,16 +643,6 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
                     {personDists.length} {language === 'mn' ? 'иж бүрдэл' : 'items'}
                   </span>
                 </div>
-
-                {personExchanges.length > 0 && (
-                  <div className="mt-1 flex items-center justify-between text-[11px] px-1 text-purple-300">
-                    <span className="flex items-center gap-1">
-                      <ArrowLeftRight className="w-3 h-3" />
-                      {language === 'mn' ? 'Размер сольсон түүх:' : 'Size swaps logged:'}
-                    </span>
-                    <span className="font-mono font-bold">{personExchanges.length}</span>
-                  </div>
-                )}
               </div>
 
               {/* Actions Footer */}
@@ -901,7 +888,6 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
                           <div className="flex flex-col items-end gap-1 shrink-0 ml-2">
                             <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase font-mono ${
                               record.status === 'Issued' ? 'bg-foam-300/20 text-foam-200 border border-foam-300/30' :
-                              record.status === 'Exchanged' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' :
                               'bg-rose-500/20 text-rose-300 border border-rose-500/30'
                             }`}>
                               {record.status}
@@ -921,33 +907,6 @@ export const PersonnelView: React.FC<PersonnelViewProps> = ({ onIssueToPersonnel
                     })}
                 </div>
               </div>
-
-              {/* Exchange History */}
-              {exchanges.filter(e => e.personnelId === selectedPersonForDetail.id).length > 0 && (
-                <div>
-                  <h4 className="font-semibold text-xs text-foam-100 uppercase tracking-wider mb-2">
-                    {language === 'mn' ? 'Размер солилцооны түүх' : 'Size Exchange History'} (
-                    {exchanges.filter(e => e.personnelId === selectedPersonForDetail.id).length}
-                    )
-                  </h4>
-                  <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
-                    {exchanges
-                      .filter(e => e.personnelId === selectedPersonForDetail.id)
-                      .map(exc => (
-                        <div key={exc.id} className="p-3 rounded-xl border border-purple-500/20 bg-purple-500/5 text-xs">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-mono text-[10px] font-bold text-purple-300">[{exc.uniformModelCode}]</span>
-                            <span className="font-semibold text-foam-100">{exc.uniformName}</span>
-                            <span className="text-foam-500">{exc.oldSize} → <strong className="text-foam-200">{exc.newSize}</strong></span>
-                          </div>
-                          <div className="text-[11px] text-foam-500 mt-1">
-                            {exc.exchangeDate} • {exc.reason}
-                          </div>
-                        </div>
-                      ))}
-                  </div>
-                </div>
-              )}
 
               <div className="flex justify-end gap-2 pt-3 border-t border-teal-800">
                 <button

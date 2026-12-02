@@ -22,8 +22,8 @@ deploy instead of an app-store submission.
 ## 1. Idea
 
 **One sentence:** UDMS tracks the full lifecycle of a Mongolian Armed Forces
-uniform — sizing, ordering, warehousing, distribution to personnel, and
-exchanges — across a three-tier command structure: **ЗХЖШ** (General Staff,
+uniform — sizing, ordering, warehousing, and distribution to personnel —
+across a three-tier command structure: **ЗХЖШ** (General Staff,
 the central warehouse) → **Командлал** (6 Commands) → **Анги** (43 Units),
 each with its own login and its own warehouse.
 
@@ -37,10 +37,8 @@ each with its own login and its own warehouse.
 | Агуулах | `WarehouseView.tsx` | Current stock, filtered by the four personnel categories, send/receive |
 | Хуваарилалт | `DistributionView.tsx` (Анги) / `CommandDistributionSummary.tsx` (ЗХЖШ/Командлал) | What's been issued to personnel, or sent down the chain |
 | Хангамжийн хүсэлт | `SupplyRequestsView.tsx` | Requests flowing up the chain, approve/reject |
-| Алба хаагчийн профайл | `PersonnelView.tsx` | Personnel dossiers: measurements, issued uniforms, exchange history, re-issue forecast (Анги only) |
-| Солилцоо | `ExchangeView.tsx` | Size/condition exchanges, reached from a distribution record |
+| Алба хаагчийн профайл | `PersonnelView.tsx` | Personnel dossiers: measurements, issued uniforms, re-issue forecast (Анги only); embeds `D3PersonnelUniformDistributionChart.tsx` and `PersonnelRankUniformRatioChart.tsx` for rank-vs-uniform-type distribution |
 | Audit Log | `AuditLogView.tsx` | Who did what, when |
-| Dashboards/analytics | `DashboardView.tsx`, `D3PersonnelUniformDistributionChart.tsx`, `PersonnelRankUniformRatioChart.tsx`, `PredictiveShortageForecast.tsx` | Rank-vs-uniform-type distribution (D3), shortage forecasting (client-side heuristics) |
 | Printable vouchers | `PrintableVoucherModal.tsx` | PDF issuance slips via `jspdf` + `html2canvas` |
 | Bulk import | `BulkImportModal.tsx` | CSV-style bulk import of **catalog items** (not personnel) |
 
@@ -134,10 +132,21 @@ original AI-Studio bootstrap template, never wired up:
 - `server.js` reference in the `clean` npm script
 - `"majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]` in `metadata.json`
 
-Verified by grepping `src/` for every one of these — zero references.
-`PredictiveShortageForecast.tsx` does its forecasting with plain client-side
-logic + `recharts`, not an LLM call. See Stage 7 for removing this dead
-weight.
+Verified by grepping `src/` for every one of these — zero references. See
+Stage 7 for removing this dead weight.
+
+**Note (removal, not part of the original stack writeup):** this project
+briefly had a `DashboardView.tsx` + `PredictiveShortageForecast.tsx` pair —
+a dashboard screen and a shortage-forecasting panel (plain client-side
+heuristics + `recharts`, never an LLM call) — but neither was ever imported
+by `App.tsx` or reachable from the running app. When the exchange feature
+(see Stage 7) was removed, both files broke `tsc --noEmit` (they referenced
+the `exchanges` context field and `ExchangeRecord` type directly — TypeScript
+type-checks every file in the project regardless of whether anything
+imports it). Since they were 100% dead code already, they were deleted
+rather than patched to keep broken, unreachable code "alive." If a real
+dashboard screen is wanted later, it should be built fresh against the
+current data model rather than resurrected from these files.
 
 **State was never Zustand.** If a future stack-advice prompt (per the guide's
 template) suggests Zustand, Redux, or anything else for global state, that's
@@ -188,7 +197,7 @@ individually:
 
 1. **Generalize the Анги roster-seeding pattern.** During this session,
    dept-310 (310-р анги) was seeded with a full 200-person roster, a stocked
-   warehouse, and realistic issued/exchanged/cash-equivalent distribution
+   warehouse, and realistic issued/cash-equivalent distribution
    records (`mockPersonnelAndDistributions.ts`, `supplyChainSeed.ts`). Every
    other Анги is still an empty shell — zero personnel, zero stock — unless
    someone manually enrolls personnel through the UI. Either generalize the
