@@ -156,7 +156,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ hintUsername, onSuccess, o
             </div>
 
             <div>
-              <div className="text-foam-600 uppercase tracking-wider text-[10px] mb-1">Командлал (6)</div>
+              <div className="text-foam-600 uppercase tracking-wider text-[10px] mb-1">Командлал ({commandList.length})</div>
               {commandList.map((c) => (
                 <button
                   key={c.username}
@@ -171,7 +171,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ hintUsername, onSuccess, o
             </div>
 
             <div>
-              <div className="text-foam-600 uppercase tracking-wider text-[10px] mb-1">Анги (43)</div>
+              <div className="text-foam-600 uppercase tracking-wider text-[10px] mb-1">Анги ({unitList.length})</div>
               {unitList.map((c) => (
                 <button
                   key={c.username}

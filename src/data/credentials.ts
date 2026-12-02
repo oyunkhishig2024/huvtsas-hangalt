@@ -54,7 +54,30 @@ const unitCredentials: DemoCredential[] = DEPARTMENTS_DATA.map((dept) => ({
   }
 }));
 
-export const DEMO_CREDENTIALS: DemoCredential[] = [hqCredential, ...commandCredentials, ...unitCredentials];
+// 'Ангийн дарга' (the only role above) is read/oversight-focused and hides
+// data-entry actions (enroll personnel, edit, issue from the card view) by
+// design — those need 'Ангийн хангамжийн офицер' instead. A second demo
+// credential per unit gives every Анги a reachable supply-officer login.
+const unitOfficerCredentials: DemoCredential[] = DEPARTMENTS_DATA.map((dept) => ({
+  username: `${dept.code.replace('ЗХ-', '')}-ХО`,
+  password: DEMO_PASSWORD,
+  level: 'unit',
+  labelMn: `${dept.nameMn} — ${UNIT_ROLES[1]}`,
+  session: {
+    level: 'unit',
+    roleTitle: UNIT_ROLES[1],
+    commandId: dept.commandId,
+    unitId: dept.id,
+    displayName: `${UNIT_ROLES[1]} (${dept.shortName || dept.code})`
+  }
+}));
+
+export const DEMO_CREDENTIALS: DemoCredential[] = [
+  hqCredential,
+  ...commandCredentials,
+  ...unitCredentials,
+  ...unitOfficerCredentials
+];
 
 export function findCredential(username: string, password: string): DemoCredential | null {
   const u = username.trim().toLowerCase();
